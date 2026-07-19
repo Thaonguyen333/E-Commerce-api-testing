@@ -1,0 +1,1352 @@
+{
+  "info": {
+    "_postman_id": "b7f76cce-b942-4cbf-b624-79c3100fcf5f",
+    "name": "E-Commerce Api testing project",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "51789191",
+    "_collection_link": "https://go.postman.co/collection/51789191-b7f76cce-b942-4cbf-b624-79c3100fcf5f?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Login",
+      "item": [
+        {
+          "name": "Login without username",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"password\": \"password\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://apipractice-jkpa.onrender.com/auth/login",
+              "protocol": "https",
+              "host": [
+                "apipractice-jkpa",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login without password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"username\":\"tester\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://apipractice-jkpa.onrender.com/auth/login",
+              "protocol": "https",
+              "host": [
+                "apipractice-jkpa",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login without username and password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://apipractice-jkpa.onrender.com/auth/login",
+              "protocol": "https",
+              "host": [
+                "apipractice-jkpa",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login with incorrect username",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"username\":\"tester01\",\r\n    \"password\":\"password\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://apipractice-jkpa.onrender.com/auth/login",
+              "protocol": "https",
+              "host": [
+                "apipractice-jkpa",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login with incorrect password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"username\":\"tester\",\r\n    \"password\":\"password01\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://apipractice-jkpa.onrender.com/auth/login",
+              "protocol": "https",
+              "host": [
+                "apipractice-jkpa",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "login with incorrect username and password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"username\": \"tester01\",\r\n  \"password\": \"password01\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://apipractice-jkpa.onrender.com/auth/login",
+              "protocol": "https",
+              "host": [
+                "apipractice-jkpa",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login with an empty username",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"username\": \"\",\r\n  \"password\": \"password\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://apipractice-jkpa.onrender.com/auth/login",
+              "protocol": "https",
+              "host": [
+                "apipractice-jkpa",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login with an empty password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"username\": \"admin\",\r\n  \"password\": \"\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://apipractice-jkpa.onrender.com/auth/login",
+              "protocol": "https",
+              "host": [
+                "apipractice-jkpa",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login with an empty username and password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"username\": \"\",\r\n  \"password\": \"\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://apipractice-jkpa.onrender.com/auth/login",
+              "protocol": "https",
+              "host": [
+                "apipractice-jkpa",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login successful",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"username\": \"tester\",\r\n  \"password\": \"password\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://apipractice-jkpa.onrender.com/auth/login",
+              "protocol": "https",
+              "host": [
+                "apipractice-jkpa",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Create order",
+      "item": [
+        {
+          "name": "Create a order without Token",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"userId\": \"u1\",\r\n  \"items\": [\r\n    { \"productId\": \"p1\", \"quantity\": 2 },\r\n    { \"productId\": \"p3\", \"quantity\": 3 }\r\n  ]\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://apipractice-jkpa.onrender.com/orders",
+              "protocol": "https",
+              "host": [
+                "apipractice-jkpa",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "orders"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create a order with expired Token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6InUyIiwidXNlcm5hbWUiOiJ0ZXN0ZXIiLCJyb2xlIjoidXNlciIsImlhdCI6MTc4NDM3Nzg1MSwiZXhwIjoxNzg0Mzg1MDUxfQ.TXdJzmaDbv7ZzWsd8FfFI7pujXZaKZ2xQ3uPayQHSn0",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"userId\": \"u1\",\r\n  \"items\": [\r\n    { \"productId\": \"p1\", \"quantity\": 1 },\r\n    { \"productId\": \"p3\", \"quantity\": 2 }\r\n  ]\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://apipractice-jkpa.onrender.com/orders",
+              "protocol": "https",
+              "host": [
+                "apipractice-jkpa",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "orders"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create a order with incorrect Token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhXNlcm5hbWUiOiJ0XN0ZXIiLCJyb2xlIjoidXNlciIsImlhdCI6MTc4NDM3Nzg1MSwiZXhwIjoxNzg0Mzg1MDUxfQ.TXdJzmaDbv7ZzWsd8FfFI7pujXZaKZ2xQ3uPayQHSn0",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"userId\": \"u1\",\r\n  \"items\": [\r\n    { \"productId\": \"p1\", \"quantity\": 1 },\r\n    { \"productId\": \"p3\", \"quantity\": 2 }\r\n  ]\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://apipractice-jkpa.onrender.com/orders",
+              "protocol": "https",
+              "host": [
+                "apipractice-jkpa",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "orders"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create a order with valid Token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6InUyIiwidXNlcm5hbWUiOiJ0ZXN0ZXIiLCJyb2xlIjoidXNlciIsImlhdCI6MTc4NDM4MTAxMywiZXhwIjoxNzg0Mzg4MjEzfQ.Ph_HYIowdR5Rv4WpKWXAYSwc6d1642UYd_L7018vhQA",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"userId\": \"u1\",\r\n  \"items\": [\r\n    { \"productId\": \"p1\", \"quantity\": 1 },\r\n    { \"productId\": \"p3\", \"quantity\": 2 }\r\n  ]\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://apipractice-jkpa.onrender.com/orders",
+              "protocol": "https",
+              "host": [
+                "apipractice-jkpa",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "orders"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create with an empty userID",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6InUyIiwidXNlcm5hbWUiOiJ0ZXN0ZXIiLCJyb2xlIjoidXNlciIsImlhdCI6MTc4NDM4MTAxMywiZXhwIjoxNzg0Mzg4MjEzfQ.Ph_HYIowdR5Rv4WpKWXAYSwc6d1642UYd_L7018vhQA",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"userId\": \"\",\r\n  \"items\": [\r\n    { \"productId\": \"p1\", \"quantity\": 1 },\r\n    { \"productId\": \"p3\", \"quantity\": 2 }\r\n  ]\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://apipractice-jkpa.onrender.com/orders",
+              "protocol": "https",
+              "host": [
+                "apipractice-jkpa",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "orders"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create  a order with a non-existing userId",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6InUyIiwidXNlcm5hbWUiOiJ0ZXN0ZXIiLCJyb2xlIjoidXNlciIsImlhdCI6MTc4NDM4MTAxMywiZXhwIjoxNzg0Mzg4MjEzfQ.Ph_HYIowdR5Rv4WpKWXAYSwc6d1642UYd_L7018vhQA",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"userId\": \"u100\",\r\n  \"items\": [\r\n    { \"productId\": \"p1\", \"quantity\": 1 },\r\n    { \"productId\": \"p3\", \"quantity\": 2 }\r\n  ]\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://apipractice-jkpa.onrender.com/orders",
+              "protocol": "https",
+              "host": [
+                "apipractice-jkpa",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "orders"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create a order with an empty items",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6InUyIiwidXNlcm5hbWUiOiJ0ZXN0ZXIiLCJyb2xlIjoidXNlciIsImlhdCI6MTc4NDM4MTAxMywiZXhwIjoxNzg0Mzg4MjEzfQ.Ph_HYIowdR5Rv4WpKWXAYSwc6d1642UYd_L7018vhQA",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"userId\": \"u1\",\r\n  \"items\": [\r\n  ]\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://apipractice-jkpa.onrender.com/orders",
+              "protocol": "https",
+              "host": [
+                "apipractice-jkpa",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "orders"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create a order without items",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6InUyIiwidXNlcm5hbWUiOiJ0ZXN0ZXIiLCJyb2xlIjoidXNlciIsImlhdCI6MTc4NDM4MTAxMywiZXhwIjoxNzg0Mzg4MjEzfQ.Ph_HYIowdR5Rv4WpKWXAYSwc6d1642UYd_L7018vhQA",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"userId\": \"u1\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://apipractice-jkpa.onrender.com/orders",
+              "protocol": "https",
+              "host": [
+                "apipractice-jkpa",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "orders"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create a order with an empty productid",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6InUyIiwidXNlcm5hbWUiOiJ0ZXN0ZXIiLCJyb2xlIjoidXNlciIsImlhdCI6MTc4NDM4MTAxMywiZXhwIjoxNzg0Mzg4MjEzfQ.Ph_HYIowdR5Rv4WpKWXAYSwc6d1642UYd_L7018vhQA",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"userId\": \"u1\",\r\n  \"items\": [\r\n    { \"productId\": \"\", \"quantity\": 1 },\r\n    { \"productId\": \"\", \"quantity\": 2 }\r\n  ]\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://apipractice-jkpa.onrender.com/orders",
+              "protocol": "https",
+              "host": [
+                "apipractice-jkpa",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "orders"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create a order with a non-existing productid",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6InUyIiwidXNlcm5hbWUiOiJ0ZXN0ZXIiLCJyb2xlIjoidXNlciIsImlhdCI6MTc4NDM4MTAxMywiZXhwIjoxNzg0Mzg4MjEzfQ.Ph_HYIowdR5Rv4WpKWXAYSwc6d1642UYd_L7018vhQA",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"userId\": \"u1\",\r\n  \"items\": [\r\n    { \"productId\": \"p1000\", \"quantity\": 1 },\r\n    { \"productId\": \"p10\", \"quantity\": 2 }\r\n  ]\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://apipractice-jkpa.onrender.com/orders",
+              "protocol": "https",
+              "host": [
+                "apipractice-jkpa",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "orders"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create a order with duplicate productid in items",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6InUyIiwidXNlcm5hbWUiOiJ0ZXN0ZXIiLCJyb2xlIjoidXNlciIsImlhdCI6MTc4NDM4MTAxMywiZXhwIjoxNzg0Mzg4MjEzfQ.Ph_HYIowdR5Rv4WpKWXAYSwc6d1642UYd_L7018vhQA",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"userId\": \"u1\",\r\n  \"items\": [\r\n    { \"productId\": \"p1\", \"quantity\": 2 },\r\n    { \"productId\": \"p1\", \"quantity\": 3 }\r\n  ]\r\n}\r\n"
+            },
+            "url": {
+              "raw": "https://apipractice-jkpa.onrender.com/orders",
+              "protocol": "https",
+              "host": [
+                "apipractice-jkpa",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "orders"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create a order with quantity<0",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6InUyIiwidXNlcm5hbWUiOiJ0ZXN0ZXIiLCJyb2xlIjoidXNlciIsImlhdCI6MTc4NDM4MjExMCwiZXhwIjoxNzg0Mzg5MzEwfQ.66vxOWO5ggtZvT0PaHQZmbojYf467RTUl5W85rMSNcQ",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"userId\": \"u1\",\r\n  \"items\": [\r\n    { \"productId\": \"p1\", \"quantity\": 1 },\r\n    { \"productId\": \"p3\", \"quantity\": -8 }\r\n  ]\r\n}\r\n"
+            },
+            "url": {
+              "raw": "https://apipractice-jkpa.onrender.com/orders",
+              "protocol": "https",
+              "host": [
+                "apipractice-jkpa",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "orders"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create a order with quantity is decimal",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6InUyIiwidXNlcm5hbWUiOiJ0ZXN0ZXIiLCJyb2xlIjoidXNlciIsImlhdCI6MTc4NDM3Nzg1MSwiZXhwIjoxNzg0Mzg1MDUxfQ.TXdJzmaDbv7ZzWsd8FfFI7pujXZaKZ2xQ3uPayQHSn0",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"userId\": \"u1\",\r\n  \"items\": [\r\n    { \"productId\": \"p1\", \"quantity\": 1 },\r\n    { \"productId\": \"p3\", \"quantity\": 2.7 }\r\n  ]\r\n}\r\n"
+            },
+            "url": {
+              "raw": "https://apipractice-jkpa.onrender.com/orders",
+              "protocol": "https",
+              "host": [
+                "apipractice-jkpa",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "orders"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "create a order with an empty quantity",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6InUyIiwidXNlcm5hbWUiOiJ0ZXN0ZXIiLCJyb2xlIjoidXNlciIsImlhdCI6MTc4NDM3Nzg1MSwiZXhwIjoxNzg0Mzg1MDUxfQ.TXdJzmaDbv7ZzWsd8FfFI7pujXZaKZ2xQ3uPayQHSn0",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"userId\": \"u1\",\r\n  \"items\": [\r\n    { \"productId\": \"p1\", \"quantity\":  },\r\n    { \"productId\": \"p3\", \"quantity\": 2 }\r\n  ]\r\n}\r\n"
+            },
+            "url": {
+              "raw": "https://apipractice-jkpa.onrender.com/orders",
+              "protocol": "https",
+              "host": [
+                "apipractice-jkpa",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "orders"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Delete a order",
+      "item": [
+        {
+          "name": "Delete a order with valid id",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6InUyIiwidXNlcm5hbWUiOiJ0ZXN0ZXIiLCJyb2xlIjoidXNlciIsImlhdCI6MTc4NDM3Nzg1MSwiZXhwIjoxNzg0Mzg1MDUxfQ.TXdJzmaDbv7ZzWsd8FfFI7pujXZaKZ2xQ3uPayQHSn0",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://apipractice-jkpa.onrender.com/orders/4ae3fa6e-4896-415c-a329-1ed7ac525e6a",
+              "protocol": "https",
+              "host": [
+                "apipractice-jkpa",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "orders",
+                "4ae3fa6e-4896-415c-a329-1ed7ac525e6a"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Verify order is deleted",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6InUyIiwidXNlcm5hbWUiOiJ0ZXN0ZXIiLCJyb2xlIjoidXNlciIsImlhdCI6MTc4NDM3Nzg1MSwiZXhwIjoxNzg0Mzg1MDUxfQ.TXdJzmaDbv7ZzWsd8FfFI7pujXZaKZ2xQ3uPayQHSn0",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://apipractice-jkpa.onrender.com/orders",
+              "protocol": "https",
+              "host": [
+                "apipractice-jkpa",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "orders"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete a order with invalid id",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6InUyIiwidXNlcm5hbWUiOiJ0ZXN0ZXIiLCJyb2xlIjoidXNlciIsImlhdCI6MTc4NDM3Nzg1MSwiZXhwIjoxNzg0Mzg1MDUxfQ.TXdJzmaDbv7ZzWsd8FfFI7pujXZaKZ2xQ3uPayQHSn0",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://apipractice-jkpa.onrender.com/orders/dbjsbks",
+              "protocol": "https",
+              "host": [
+                "apipractice-jkpa",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "orders",
+                "dbjsbks"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete a order that is deleted",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6InUyIiwidXNlcm5hbWUiOiJ0ZXN0ZXIiLCJyb2xlIjoidXNlciIsImlhdCI6MTc4NDM4NjUzMiwiZXhwIjoxNzg0MzkzNzMyfQ.ZuP3dBnAlydtFpXykPG3BRiWdbJAEGEDv9v9FfzRFvg",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://apipractice-jkpa.onrender.com/orders/4ae3fa6e-4896-415c-a329-1ed7ac525e6a",
+              "protocol": "https",
+              "host": [
+                "apipractice-jkpa",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "orders",
+                "4ae3fa6e-4896-415c-a329-1ed7ac525e6a"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Get products",
+      "item": [
+        {
+          "name": "Get product list without param",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://apipractice-jkpa.onrender.com/products",
+              "protocol": "https",
+              "host": [
+                "apipractice-jkpa",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "products"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Filter products with valid product name",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://apipractice-jkpa.onrender.com/products?name=laptop",
+              "protocol": "https",
+              "host": [
+                "apipractice-jkpa",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "laptop"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Filter product by name case insensitive",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://apipractice-jkpa.onrender.com/products?name=IPHONE",
+              "protocol": "https",
+              "host": [
+                "apipractice-jkpa",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "IPHONE"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Filter with a non-existing name",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://apipractice-jkpa.onrender.com/products?name=sgjsjsb",
+              "protocol": "https",
+              "host": [
+                "apipractice-jkpa",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "sgjsjsb"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Filter products by a valid category",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://apipractice-jkpa.onrender.com/products?category=Electronics",
+              "protocol": "https",
+              "host": [
+                "apipractice-jkpa",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "sgjsjsb",
+                  "disabled": true
+                },
+                {
+                  "key": "category",
+                  "value": "Electronics"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Filter products with a non-existing category",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://apipractice-jkpa.onrender.com/products?category=Electronicss",
+              "protocol": "https",
+              "host": [
+                "apipractice-jkpa",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "Electronicss"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Filter products by valid minprice",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://apipractice-jkpa.onrender.com/products?minPrice=4000",
+              "protocol": "https",
+              "host": [
+                "apipractice-jkpa",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "Electronicss",
+                  "disabled": true
+                },
+                {
+                  "key": "minPrice",
+                  "value": "4000"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Filter by a valid maxPrice",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://apipractice-jkpa.onrender.com/products?maxPrice=40000",
+              "protocol": "https",
+              "host": [
+                "apipractice-jkpa",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "minPrice",
+                  "value": "4000",
+                  "disabled": true
+                },
+                {
+                  "key": "maxPrice",
+                  "value": "40000"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Filter by a valid price range",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://apipractice-jkpa.onrender.com/products?maxPrice=40000&minPrice=3000",
+              "protocol": "https",
+              "host": [
+                "apipractice-jkpa",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "maxPrice",
+                  "value": "40000"
+                },
+                {
+                  "key": "minPrice",
+                  "value": "3000"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Filter with negative minprice",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://apipractice-jkpa.onrender.com/products?minPrice=-3000",
+              "protocol": "https",
+              "host": [
+                "apipractice-jkpa",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "maxPrice",
+                  "value": "40000",
+                  "disabled": true
+                },
+                {
+                  "key": "minPrice",
+                  "value": "-3000"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Filter by maximum price =0",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://apipractice-jkpa.onrender.com/products?maxPrice=0",
+              "protocol": "https",
+              "host": [
+                "apipractice-jkpa",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "maxPrice",
+                  "value": "0"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Filter when minprice>maxprice",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://apipractice-jkpa.onrender.com/products?maxPrice=3000&minPrice=400000",
+              "protocol": "https",
+              "host": [
+                "apipractice-jkpa",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "maxPrice",
+                  "value": "3000"
+                },
+                {
+                  "key": "minPrice",
+                  "value": "400000"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Filter with all query param",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://apipractice-jkpa.onrender.com/products?maxPrice=10000000&minPrice=400000&name=laptop&category=Electronics",
+              "protocol": "https",
+              "host": [
+                "apipractice-jkpa",
+                "onrender",
+                "com"
+              ],
+              "path": [
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "maxPrice",
+                  "value": "10000000"
+                },
+                {
+                  "key": "minPrice",
+                  "value": "400000"
+                },
+                {
+                  "key": "name",
+                  "value": "laptop"
+                },
+                {
+                  "key": "category",
+                  "value": "Electronics"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,308 @@
+{
+  "info": {
+    "_postman_id": "aba51a48-9d41-4461-a86d-6344a742fa65",
+    "name": "Create a order flow",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "51789191",
+    "_collection_link": "https://go.postman.co/collection/51789191-aba51a48-9d41-4461-a86d-6344a742fa65?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Login",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "var jsonData = pm.response.json();\r",
+              "pm.test(\"Response contains token and user info\", function () {\r",
+              "    pm.expect(jsonData).to.have.property('token');\r",
+              "    pm.expect(jsonData).to.have.property('user');\r",
+              "    pm.expect(jsonData.user).to.have.property('id');\r",
+              "});\r",
+              "pm.test(\"Data types are correct\", function () {\r",
+              "    pm.expect(jsonData.token).to.be.a('string');\r",
+              "    pm.expect(jsonData.user.id).to.not.be.empty;\r",
+              "});\r",
+              "pm.collectionVariables.set(\"token\",jsonData.token);\r",
+              "pm.collectionVariables.set(\"userID\",jsonData.user.id);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"username\": \"tester\",\r\n    \"password\": \"password\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/auth/login",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Search product id",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// 1. Kiểm tra HTTP Status Code đầu ra\r",
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "// 2. Ép kiểu dữ liệu JSON và lấy từ khóa tìm kiếm\r",
+              "var jsonData = pm.response.json();\r",
+              "var keyword = pm.collectionVariables.get(\"search_keyword\");\r",
+              "\r",
+              "// Dùng hàm an toàn để chuyển chữ thường (tránh lỗi nếu keyword bị rỗng)\r",
+              "var lowerKeyword = keyword ? keyword.toLowerCase() : \"\";\r",
+              "\r",
+              "// 3. Kiểm tra logic và bóc tách dữ liệu an toàn bằng if-else\r",
+              "if (jsonData.data && jsonData.data.length > 0) {\r",
+              "    \r",
+              "    // Test 2: Đảm bảo danh sách trả về là một mảng dữ liệu hợp lệ\r",
+              "    pm.test(\"Products array is not empty\", function () {\r",
+              "        pm.expect(jsonData.data).to.be.an('array');\r",
+              "        pm.expect(jsonData.data.length).to.be.above(0);\r",
+              "    });\r",
+              "\r",
+              "    // Test 3: Kiểm tra sản phẩm đầu tiên có chứa từ khóa tìm kiếm không\r",
+              "    pm.test(\"First product name matches search keyword\", function () {\r",
+              "        var productName = jsonData.data[0].name.toLowerCase();\r",
+              "        pm.expect(productName).to.include(lowerKeyword);\r",
+              "    });\r",
+              "\r",
+              "    // Lấy id sản phẩm đầu tiên và gán vào biến (Sửa thành tested_productId cho đồng bộ luồng)\r",
+              "    var firstProductId = jsonData.data[0].id;\r",
+              "    pm.collectionVariables.set(\"tested_productId\", firstProductId);\r",
+              "    console.log(\"Đã tìm thấy sản phẩm và lưu ID: \" + firstProductId);\r",
+              "\r",
+              "} else {\r",
+              "    // Nếu mảng rỗng hoặc không tìm thấy sản phẩm, đánh trượt test case rõ ràng để dễ debug\r",
+              "    pm.test(\"Thất bại: Không tìm thấy sản phẩm nào khớp với từ khóa [\" + keyword + \"]\", function () {\r",
+              "        pm.fail(\"Hệ thống trả về danh sách sản phẩm rỗng.\");\r",
+              "    });\r",
+              "}"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/products?name={{search_keyword}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "products"
+          ],
+          "query": [
+            {
+              "key": "name",
+              "value": "iphone",
+              "disabled": true
+            },
+            {
+              "key": "name",
+              "value": "{{search_keyword}}"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create a order",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// 1. Kiểm tra xem hệ thống có trả về mã 201 Created (Tạo thành công) không\r",
+              "pm.test(\"Status code is 201\", function () {\r",
+              "    pm.response.to.have.status(201);\r",
+              "});\r",
+              "\r",
+              "// 2. Ép kiểu dữ liệu trả về thành dạng JSON\r",
+              "var jsonData = pm.response.json();\r",
+              "var expectedUserId = pm.collectionVariables.get(\"userID\");\r",
+              "var expectedProductId = pm.collectionVariables.get(\"tested_productId\");\r",
+              "\r",
+              "// Test 2: Xác thực thông tin đơn hàng trả về trùng khớp với người mua\r",
+              "pm.test(\"Order belongs to the correct user\", function () {\r",
+              "    pm.expect(jsonData.data.userId).to.eql(expectedUserId);\r",
+              "});\r",
+              "\r",
+              "// Test 3: Xác thực sản phẩm trong đơn hàng đúng với sản phẩm đã chọn\r",
+              "pm.test(\"Order contains the correct product\", function () {\r",
+              "    var orderedProductId = jsonData.data.items[0].productId;\r",
+              "    pm.expect(orderedProductId).to.eql(expectedProductId);\r",
+              "});\r",
+              "\r",
+              "// 3. Bóc lấy id của đơn hàng nằm trong mục \"data\"\r",
+              "var orderId = jsonData.data.id;\r",
+              "\r",
+              "// 4. Lưu cái id này vào biến \"new_order_id\" đã tạo ở Bước 1\r",
+              "pm.collectionVariables.set(\"new_order_id\", orderId);\r",
+              "\r",
+              "console.log(\"Đã tạo đơn hàng thành công! ID đơn hàng là: \" + orderId);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{token}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"userId\": \"{{userID}}\",\r\n  \"items\": [\r\n    { \r\n      \"productId\": \"{{tested_productId}}\", \r\n      \"quantity\": 3\r\n    }\r\n  ]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/orders",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "orders"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete a order",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Kiểm tra xem hệ thống có trả về mã 200 OK (Xóa thành công) không\r",
+              "pm.test(\"Xóa đơn hàng thành công - Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "// In ra một thông báo ở mục Console để chúc mừng\r",
+              "console.log(\"Chuỗi nghiệp vụ hoàn tất! Đơn hàng \" + pm.collectionVariables.get(\"new_order_id\") + \" đã được xóa sạch.\");"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/orders/{{new_order_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "orders",
+            "{{new_order_id}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "userID",
+      "value": ""
+    },
+    {
+      "key": "search_keyword",
+      "value": ""
+    },
+    {
+      "key": "new_order_id",
+      "value": ""
+    },
+    {
+      "key": "base_url",
+      "value": ""
+    },
+    {
+      "key": "tested_productId",
+      "value": ""
+    }
+  ]
+}
